@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('instagram')->nullable();
             $table->string('twitch')->nullable();
             $table->string('position');
-            $table->string('description');
+            $table->string('description')->nullable();
             $table->boolean('visible')->default(false);
             $table->string('picture');
             $table->timestamps();

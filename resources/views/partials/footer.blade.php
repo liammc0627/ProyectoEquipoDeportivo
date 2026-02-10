@@ -1,3 +1,3 @@
 <footer>
-    Liam McCluskey Bellver 2025
+    <strong>Liam McCluskey Bellver 2025</strong>
 </footer>

@@ -23,10 +23,10 @@ class PlayerRequest extends FormRequest
     {
         return [
             'name' => 'required|min:2|max:30',
-            'age' => 'required|numeric|min:15|',
+            'age' => 'required|numeric|min:15',
             'position' => 'required|min:3|max:3',
-            'description' => 'min:20|max:200',
-            
+            'description' => 'max:200',
+
         ];
     }
     public function messages()
@@ -40,8 +40,7 @@ class PlayerRequest extends FormRequest
             'age.min' => 'La edad tiene que ser por lo menos de 15 años',
             'position.required' => 'La posicion es obligatoria',
             'position.min' => 'La posicion son 3 caracteres: POR|DEF|MED|DEL',
-            'position.max0' => 'La posicion son 3 caracteres: POR|DEF|MED|DEL',
-            'description.min' => 'La descripción tiene que tener mínimo 20 caracteres',
+            'position.max' => 'La posicion son 3 caracteres: POR|DEF|MED|DEL',
             'description.max' => 'La descripción tiene que tener como máximo 300 caracteres',
         ];
     }

@@ -7,5 +7,6 @@
         <input type="text" name="name">
         <li>Mail:</li>
         <input type="email" name="email">
+        <input type="submit" value="Enviar">
     </ul>
 @endsection

@@ -1,12 +1,23 @@
 @extends('layout.layout')
 
 @section('content')
-    <a href="{{route('players.create')}}">Crear Jugador</a>
-    <h1>Estos son los jugadores del FC Barclona</h1>
-    @foreach ($players as $player)
-    <a href="{{ route('players.show', $player) }}">{{$player->name}}</a>
-    <img src="/storage/{{$player->picture}}" alt="Jugador {{$player->name}}"><br>
-    <br><b> {{($player->age)}}<hr></h3>
-    <h3><b>Más info</b></h3><br>{{($player->description)}}<hr>
-@endforeach
+    <div style="margin-top: 30px; margin-bottom: 30px;">
+        <a href="{{route('players.create')}}" class="btn">Crear Jugador</a>
+    </div>
+    <h1>Estos son los jugadores del FC Barcelona</h1>
+
+    <div class="players-grid">
+        @foreach ($players as $player)
+            <div class="player-card">
+                <a href="{{ route('players.show', $player) }}">
+                    <img src="/storage/{{$player->picture}}" alt="Jugador {{$player->name}}">
+                    <h3>{{$player->name}}</h3>
+                    <div class="age">{{$player->age}} años</div>
+                    @if($player->description)
+                        <div class="description">{{$player->description}}</div>
+                    @endif
+                </a>
+            </div>
+        @endforeach
+    </div>
 @endsection

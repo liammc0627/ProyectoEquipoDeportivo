@@ -61,11 +61,13 @@ svg {
 .link-auth:hover {
   background-color: rgba(255, 255, 255, 0.25);
   transform: translateY(-2px);
+  text-decoration: none;
 }
 
 .navegador {
   background-color: var(--white);
   box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  text-decoration: none;
   padding: 0;
 }
 
@@ -95,6 +97,7 @@ svg {
   color: var(--primary-red);
   border-bottom-color: var(--primary-red);
   background-color: var(--gray);
+  text-decoration: none;
 }
 
 /* Main y Body */
@@ -228,6 +231,78 @@ img {
   border-radius: 5px;
 }
 
+#campnou {
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  display: block;
+  margin: 30px auto;
+}
+
+/* Grid de Jugadores */
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.player-card {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.player-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.player-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.player-card h3 {
+  margin: 10px 0;
+  font-size: 1.3rem;
+}
+
+.player-card .age {
+  color: var(--primary-red);
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin: 10px 0;
+}
+
+.player-card .description {
+  color: var(--dark-gray);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-top: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.player-card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.player-card a:hover {
+  text-decoration: none;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .header {
@@ -261,6 +336,17 @@ img {
 
   main {
     padding: 15px 10px;
+  }
+
+  .players-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .players-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
