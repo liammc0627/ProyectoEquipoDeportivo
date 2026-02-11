@@ -53,4 +53,15 @@ Route::get('/dondeEstamos', dondeEstamosController::class)->name('dondeestamos')
 
 Route::resource('players', PlayerController::class);
 
-Route::resource('contact', ContactController::class);
+Route::get('contact', [ContactController::class, 'create'])->name('contact.create');
+Route::post('contact', [ContactController::class, 'store'])->name('contact.store');
+
+Route::get('messages', [\App\Http\Controllers\MessageController::class, 'index'])
+    ->name('messages.index')
+    ->middleware('auth');
+Route::get('messages/{id}', [\App\Http\Controllers\MessageController::class, 'show'])
+    ->name('messages.show')
+    ->middleware('auth');
+Route::delete('messages/{id}', [\App\Http\Controllers\MessageController::class, 'destroy'])
+    ->name('messages.destroy')
+    ->middleware('auth');

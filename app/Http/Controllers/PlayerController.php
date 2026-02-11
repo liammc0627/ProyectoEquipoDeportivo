@@ -14,7 +14,7 @@ class PlayerController extends Controller
      */
     public function index()
     {
-        $players = Player::get();
+        $players = Player::where('visible', true)->get();
         return view('players.index', compact('players'));
     }
 
@@ -23,6 +23,9 @@ class PlayerController extends Controller
      */
     public function create()
     {
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'No tienes permisos para realizar esta acción.');
+        }
         $players = Player::get();
         return view('players.create', compact('players'));
     }
@@ -32,6 +35,9 @@ class PlayerController extends Controller
      */
     public function store(PlayerRequest $request)
     {
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'No tienes permisos para realizar esta acción.');
+        }
         $generatedPlayer = new Player();
         $generatedPlayer->name = $request->input('name');
         $generatedPlayer->age = $request->input('age');

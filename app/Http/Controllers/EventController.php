@@ -12,7 +12,7 @@ class EventController extends Controller
 {
     public function index()
     {
-        $events = Event::get();
+        $events = Event::where('visible', true)->get();
         return view('events.index', compact('events'));
     }
 
@@ -21,6 +21,9 @@ class EventController extends Controller
      */
     public function create()
     {
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'No tienes permisos para realizar esta acción.');
+        }
         return view('events.create');
     }
 
@@ -29,6 +32,9 @@ class EventController extends Controller
      */
     public function store(Request $request)
     {
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'No tienes permisos para realizar esta acción.');
+        }
         $generatedEvent = new Event();
         $generatedEvent->name = $request->input('name');
         $generatedEvent->date = $request->input('date');
@@ -64,6 +70,9 @@ class EventController extends Controller
      */
     public function edit(string $id)
     {
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'No tienes permisos para realizar esta acción.');
+        }
         $event = Event::findOrFail($id);
         return view('events.edit', compact('event'));
     }
@@ -73,6 +82,9 @@ class EventController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'No tienes permisos para realizar esta acción.');
+        }
         $event = Event::findOrFail($id);
         $event->name = $request->input('name');
         $event->date = $request->input('date');
@@ -97,9 +109,63 @@ class EventController extends Controller
      */
     public function destroy(string $id)
     {
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'No tienes permisos para realizar esta acción.');
+        }
         $event = Event::findOrFail($id);
         $event->delete();
         return redirect()->route('events.index');
+    }
+
+    /**
+     * Toggle like for an event.
+     */
+    public function toggleLike(string $id)
+    {
+        $event = Event::findOrFail($id);
+        $user = auth()->user();
+
+        if ($user->likedEvents()->where('event_id', $id)->exists()) {
+            $user->likedEvents()->detach($id);
+        } else {
+            $user->likedEvents()->attach($id);
+        }
+
+        return redirect()->back();
+    }
+
+    /**
+     * Add a player to an event.
+     */
+    public function addPlayer(Request $request, string $id)
+    {
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'No tienes permisos para realizar esta acción.');
+        }
+
+        $event = Event::findOrFail($id);
+        $playerId = $request->input('player_id');
+
+        if (!$event->players()->where('player_id', $playerId)->exists()) {
+            $event->players()->attach($playerId);
+        }
+
+        return redirect()->back();
+    }
+
+    /**
+     * Remove a player from an event.
+     */
+    public function removePlayer(string $eventId, string $playerId)
+    {
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'No tienes permisos para realizar esta acción.');
+        }
+
+        $event = Event::findOrFail($eventId);
+        $event->players()->detach($playerId);
+
+        return redirect()->back();
     }
 }
 

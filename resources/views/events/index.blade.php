@@ -1,13 +1,14 @@
 @extends('layout.layout')
 
 @section('content')
-<h1>Eventos</h1>
-
 @auth
     @if(Auth::user()->role === 'admin')
-        <a href="{{route('events.create')}}">Crear Evento</a><br><br>
+        <div style="margin-top: 30px; margin-bottom: 30px;">
+            <a href="{{route('events.create')}}" class="btn">Crear Evento</a>
+        </div>
     @endif
 @endauth
+<h1>Eventos</h1>
 
 <div class="events-list">
     @foreach ($events as $event)

@@ -1,9 +1,13 @@
 @extends('layout.layout')
 
 @section('content')
-    <div style="margin-top: 30px; margin-bottom: 30px;">
-        <a href="{{route('players.create')}}" class="btn">Crear Jugador</a>
-    </div>
+    @auth
+        @if(Auth::user()->role === 'admin')
+            <div style="margin-top: 30px; margin-bottom: 30px;">
+                <a href="{{route('players.create')}}" class="btn">Crear Jugador</a>
+            </div>
+        @endif
+    @endauth
     <h1>Estos son los jugadores del FC Barcelona</h1>
 
     <div class="players-grid">

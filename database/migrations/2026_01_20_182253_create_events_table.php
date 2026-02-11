@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('map')->nullable();
             $table->time('hour');
             $table->enum('type', ['match', 'training', 'charity'])->default('match');
-            $table->string('description');
+            $table->string('description')->nullable();
             $table->boolean('visible')->default(false);
             $table->timestamps();
         });

@@ -2,64 +2,40 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\message;
+use App\Models\Message;
 use Illuminate\Http\Request;
 
 class MessageController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        if (auth()->user()->role !== 'admin') {
+            abort(403);
+        }
+
+        $messages = Message::orderBy('created_at', 'desc')->get();
+        return view('messages.index', compact('messages'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function show(string $id)
     {
-        //
+        if (auth()->user()->role !== 'admin') {
+            abort(403);
+        }
+
+        $message = Message::findOrFail($id);
+        $message->update(['readed' => true]);
+
+        return view('messages.show', compact('message'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function destroy(string $id)
     {
-        //
-    }
+        if (auth()->user()->role !== 'admin') {
+            abort(403);
+        }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(message $message)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(message $message)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, message $message)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(message $message)
-    {
-        //
+        Message::findOrFail($id)->delete();
+        return redirect()->route('messages.index');
     }
 }

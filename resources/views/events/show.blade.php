@@ -12,8 +12,10 @@
     <p>{{ $event->description }}</p>
 
     @if($event->map)
-        <p><strong>Mapa:</strong><br>
-        {{ $event->map }}</p>
+        <p><strong>Mapa:</strong></p>
+        <div style="width: 100%; height: 400px; margin-bottom: 100px;">
+            {!! $event->map !!}
+        </div>
     @endif
 
     @if($event->tags)
@@ -53,9 +55,9 @@
         <h2>Gestionar Jugadores del Evento</h2>
 
         <h3>Jugadores disponibles para agregar:</h3>
-        <form id="form-agregar-jugador">
+        <form action="{{ route('events.addPlayer', $event->id) }}" method="POST">
             @csrf
-            <select name="player_id" id="player_select" required>
+            <select name="player_id" required>
                 <option value="">-- Selecciona un jugador --</option>
                 @foreach($players as $player)
                     @if(!in_array($player->id, $eventPlayers))
@@ -72,9 +74,9 @@
                 @foreach($event->players as $player)
                     <li>
                         {{ $player->name }}
-                        <form action="{{ route('events.togglePlayer', $event->id) }}" method="POST" style="display:inline;">
+                        <form action="{{ route('events.removePlayer', [$event->id, $player->id]) }}" method="POST" style="display:inline;">
                             @csrf
-                            <input type="hidden" name="player_id" value="{{ $player->id }}">
+                            @method('DELETE')
                             <button type="submit">Eliminar</button>
                         </form>
                     </li>
@@ -87,23 +89,5 @@
 @endauth
 
 <a href="{{ route('events.index') }}">Volver a Eventos</a>
-
-<script>
-    document.getElementById('form-agregar-jugador')?.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const playerId = document.getElementById('player_select').value;
-
-        fetch('{{ route("events.togglePlayer", $event->id) }}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            },
-            body: JSON.stringify({ player_id: playerId })
-        })
-        .then(() => location.reload())
-        .catch(err => console.error(err));
-    });
-</script>
 
 @endsection
